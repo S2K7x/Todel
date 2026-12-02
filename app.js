@@ -152,6 +152,38 @@ function toast(msg) {
   toastTimer = setTimeout(() => { $toast.hidden = true; }, 2600);
 }
 
+// Mascotte : une petite pousse dessinée à l'encre, façon étiquette rétro.
+function mascot(cls = '') {
+  return `
+  <svg class="mascot ${cls}" viewBox="0 0 130 140" aria-hidden="true">
+    <g stroke="#1f2a22" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M64 40 C62 28 63 20 68 12" fill="none"/>
+      <path d="M67 18 C78 4 98 6 106 13 C95 25 79 27 67 18Z" fill="#8cc152"/>
+      <path d="M80 14 C88 12 94 12 100 13" fill="none" stroke-width="2"/>
+      <path d="M64 25 C53 11 33 11 26 18 C37 31 54 33 64 25Z" fill="#6fa540"/>
+      <path d="M50 20 C42 18 36 18 31 19" fill="none" stroke-width="2"/>
+      <path d="M32 78 C32 52 46 40 64 40 C82 40 96 52 96 78 L96 104 C96 118 84 126 64 126 C44 126 32 118 32 104Z" fill="#f7f4e3"/>
+      <path d="M40 58 l3 6 M46 54 l3 6" stroke-width="2" fill="none"/>
+      <path d="M32 94 C21 93 15 86 17 78" fill="none"/>
+      <path d="M96 92 C106 90 112 82 110 72" fill="none"/>
+      <path d="M50 126 v8 h-8 M78 126 v8 h8" fill="none"/>
+    </g>
+    <path d="M111 50 c1.5 7 3.5 9 10 10.5 c-6.5 1.5 -8.5 3.5 -10 10.5 c-1.5 -7 -3.5 -9 -10 -10.5 c6.5 -1.5 8.5 -3.5 10 -10.5z" fill="#f3d36b" stroke="#1f2a22" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="54" cy="76" r="3.6" fill="#1f2a22"/>
+    <circle cx="75" cy="76" r="3.6" fill="#1f2a22"/>
+    <ellipse cx="46" cy="87" rx="5" ry="3" fill="#f2b8a0"/>
+    <ellipse cx="83" cy="87" rx="5" ry="3" fill="#f2b8a0"/>
+    <path d="M58 86 Q64.5 93 71 86" fill="none" stroke="#1f2a22" stroke-width="3" stroke-linecap="round"/>
+  </svg>`;
+}
+
+function shortDay(key) {
+  const today = dayKey();
+  if (key === today) return "Aujourd'hui";
+  if (key === addDays(today, -1)) return 'Hier';
+  return fmtDay(key, { weekday: 'short', day: 'numeric', month: 'short' });
+}
+
 function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 function promptOfDay(key) {
   const n = Math.floor(parseDay(key).getTime() / DAY_MS);
@@ -216,21 +248,29 @@ function renderToday() {
   }).join('');
 
   $view.innerHTML = `
-    <div class="dayhead">
-      <div>
-        <div class="small muted">${esc(isToday ? fmtDay(currentDay) : '')}</div>
-        <h1>${esc(relativeLabel(currentDay))}</h1>
-      </div>
-      <div class="nav">
+    <section class="hero">
+      <div class="hero-top">
         <button class="iconbtn" id="prevDay" aria-label="Jour précédent">‹</button>
+        <svg class="arch" viewBox="0 0 260 50" aria-hidden="true">
+          <path id="archPath" d="M6 48 Q130 -4 254 48" fill="none"/>
+          <text><textPath href="#archPath" startOffset="50%" text-anchor="middle">TON JOURNAL DES</textPath></text>
+        </svg>
         <button class="iconbtn" id="nextDay" aria-label="Jour suivant" ${isToday ? 'disabled' : ''}>›</button>
       </div>
-    </div>
-
-    <div class="weekdots">
-      <div class="dots">${dots}</div>
-      <div class="small muted">${daysDone} jour${daysDone > 1 ? 's' : ''} noté${daysDone > 1 ? 's' : ''} cette semaine</div>
-    </div>
+      <h1 class="logo">bonnes choses</h1>
+      ${mascot()}
+      <svg class="banner" viewBox="0 0 340 76" role="img" aria-label="${esc(relativeLabel(currentDay))}">
+        <path class="band" d="M14 26 Q170 0 326 26 L312 46 L330 68 Q170 42 10 68 L28 46 Z"/>
+        <path id="bannerPath" d="M30 52 Q170 28 310 52" fill="none"/>
+        <text><textPath href="#bannerPath" startOffset="50%" text-anchor="middle">${esc(shortDay(currentDay).toUpperCase())}</textPath></text>
+      </svg>
+      <p class="tagline">${esc(fmtDay(currentDay))}</p>
+      <div class="meta">
+        <span>[${daysDone}/7 JOURS]</span>
+        <span>🌿 NOTÉS CETTE SEMAINE</span>
+      </div>
+      <div class="weekdots"><div class="dots">${dots}</div></div>
+    </section>
 
     <div class="card quick">
       <p class="prompt">${esc(promptOfDay(currentDay))}</p>
@@ -246,7 +286,7 @@ function renderToday() {
     <div class="card">
       ${list.length
         ? `<ul class="entries">${list.map((e) => entryHTML(e, { deletable: true })).join('')}</ul>`
-        : `<div class="empty">Une seule petite chose suffit.<br/>Même « j'ai bien dormi » compte. 🙂</div>`}
+        : `<div class="empty">${mascot('small')}Une seule petite chose suffit.<br/>Même « j'ai bien dormi » compte.</div>`}
     </div>
   `;
 
@@ -323,7 +363,7 @@ function savor(entry, done) {
   el.className = 'savor';
   el.innerHTML = `
     <div>
-      <div class="orb"></div>
+      <div class="orb">${mascot()}</div>
       <p>Revis ce moment quelques secondes…</p>
       <small>« ${esc(entry.text)} »</small><br/>
       <button class="btn" id="savorDone">C'est savouré 🙂</button>
