@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Bonnes Choses</title>
+  <meta name="description" content="Note les bonnes choses de ta journée, en quelques secondes." />
+  <meta name="theme-color" content="#fff8f0" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#1b1715" media="(prefers-color-scheme: dark)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Bonnes Choses" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icons/icon-180.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main id="view" class="view" aria-live="polite"></main>
+
+  <nav class="tabbar" aria-label="Navigation principale">
+    <button class="tab" data-tab="today"><span class="tab-ico">✨</span><span>Aujourd'hui</span></button>
+    <button class="tab" data-tab="memories"><span class="tab-ico">📖</span><span>Souvenirs</span></button>
+    <button class="tab" data-tab="week"><span class="tab-ico">📅</span><span>Semaine</span></button>
+    <button class="tab" data-tab="settings"><span class="tab-ico">⚙️</span><span>Réglages</span></button>
+  </nav>
+
+  <div id="overlay" class="overlay" hidden></div>
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
