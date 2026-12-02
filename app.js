@@ -5,17 +5,42 @@
    Tout est stocké localement sur l'appareil (localStorage).
    ========================================================= */
 
+// ---------- Icônes dessinées à l'encre (même trait que la mascotte) ----------
+
+const ICONS = {
+  gens: '<circle class="f-blush" cx="11.5" cy="11" r="4.5"/><path class="f-leaf" d="M3.5 27c0-5.5 3.6-8.5 8-8.5s8 3 8 8.5z"/><circle class="f-sun" cx="22" cy="12.5" r="3.8"/><path class="f-leaf2" d="M18.6 20.2c1-.9 2.2-1.4 3.6-1.4 3.8 0 6.6 3 6.6 8.2h-9.3"/>',
+  corps: '<path d="M9 16h14"/><rect class="f-leaf" x="5" y="9.5" width="4.5" height="13" rx="1.6"/><rect class="f-leaf" x="22.5" y="9.5" width="4.5" height="13" rx="1.6"/><path d="M2.5 13v6M29.5 13v6"/>',
+  repas: '<path class="f-cream" d="M4.5 16h23c0 6.2-5 10.5-11.5 10.5S4.5 22.2 4.5 16z"/><path class="f-leaf" d="M10 16c.8-2.6 3.6-3.6 6-2 1.8-1.7 4.6-1 5.6 2"/><path d="M11.5 4.5c-1.5 2 1.5 3 0 5M16.5 3.5c-1.5 2 1.5 3 0 5M21.5 4.5c-1.5 2 1.5 3 0 5"/>',
+  fierte: '<path d="M8 28.5V4.5"/><path class="f-sun" d="M8 6c4-2 7 2 11 0s5-1 6.5 0v10c-1.5-1-3.5-2-6.5 0s-7-2-11 0z"/>',
+  calme: '<path class="f-cream" d="M5.5 13h16v7a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7z"/><path d="M21.5 15h2a3 3 0 0 1 0 6h-2"/><path d="M10.5 4.5c-1.5 2 1.5 3 0 5M15.5 4.5c-1.5 2 1.5 3 0 5"/>',
+  dehors: '<path d="M16 28v-9"/><path class="f-leaf" d="M16 3.5c5 0 8.5 4 8.5 8.3 0 4.3-3.4 7.4-8.5 7.4s-8.5-3.1-8.5-7.4C7.5 7.5 11 3.5 16 3.5z"/><path d="M16 21l-3.5-2.5M16 18.5l3-2"/><path d="M8 28h16"/>',
+  plaisir: '<path d="M12 23V7.5l13-3V20"/><ellipse class="f-leaf" cx="8.8" cy="23.5" rx="3.6" ry="3"/><ellipse class="f-leaf" cx="21.8" cy="20.5" rx="3.6" ry="3"/>',
+  autre: '<path class="f-sun" d="M16 3.5c1.3 7 4 9.7 11 12-7 1.3-9.7 4-11 12-1.3-8-4-10.7-11-12 7-2.3 9.7-5 11-12z"/>',
+  matin: '<path class="f-sun" d="M7 21a9 9 0 0 1 18 0z"/><path d="M3 21h26M7.5 25.5h17M16 6v3.5M6.5 10.5l2.2 2.2M25.5 10.5l-2.2 2.2"/>',
+  aprem: '<circle class="f-sun" cx="16" cy="16" r="6.2"/><path d="M16 3v3M16 26v3M3 16h3M26 16h3M6.8 6.8l2.1 2.1M23.1 23.1l2.1 2.1M6.8 25.2l2.1-2.1M23.1 8.9l2.1-2.1"/>',
+  soir: '<path class="f-sun" d="M19.5 4.5a11.5 11.5 0 1 0 8.5 15.5A9.5 9.5 0 0 1 19.5 4.5z"/><path class="f-cream" d="M25 4l.8 2.2L28 7l-2.2.8L25 10l-.8-2.2L22 7l2.2-.8z"/>',
+  coeur: '<path class="f-blush" d="M16 27.5S4 20.5 4 12.3A6.2 6.2 0 0 1 16 10a6.2 6.2 0 0 1 12 2.3c0 8.2-12 15.2-12 15.2z"/>',
+  feuille: '<path class="f-leaf" d="M5.5 26.5C5.5 14 13 5.5 27 5c0 14-8.5 21.5-21.5 21.5z"/><path d="M5.5 26.5L18 14"/>',
+  calendrier: '<rect class="f-cream" x="5" y="7" width="22" height="20" rx="4"/><path d="M5 13h22M11 4v6M21 4v6"/>',
+  telephone: '<rect class="f-cream" x="9" y="3.5" width="14" height="25" rx="3.5"/><path d="M14 24.5h4"/>',
+  hasard: '<rect class="f-cream" x="5" y="5" width="22" height="22" rx="5"/><circle class="f-ink" cx="11" cy="11" r="1.6"/><circle class="f-ink" cx="16" cy="16" r="1.6"/><circle class="f-ink" cx="21" cy="21" r="1.6"/>',
+};
+
+function icon(name, cls = '') {
+  return `<svg class="ico ${cls}" viewBox="0 0 32 32" aria-hidden="true">${ICONS[name] || ICONS.autre}</svg>`;
+}
+
 // ---------- Données de base ----------
 
 const CATEGORIES = [
-  { id: 'gens',   emo: '👥', label: 'Des gens' },
-  { id: 'corps',  emo: '🏋️', label: 'Sport & corps' },
-  { id: 'repas',  emo: '🍽️', label: 'Bien mangé' },
-  { id: 'fierte', emo: '🎯', label: 'Une réussite' },
-  { id: 'calme',  emo: '😌', label: 'Moment calme' },
-  { id: 'dehors', emo: '🌳', label: 'Dehors' },
-  { id: 'plaisir',emo: '🎶', label: 'Petit plaisir' },
-  { id: 'autre',  emo: '✨', label: 'Autre' },
+  { id: 'gens',   emo: icon('gens'), label: 'Des gens' },
+  { id: 'corps',  emo: icon('corps'), label: 'Sport & corps' },
+  { id: 'repas',  emo: icon('repas'), label: 'Bien mangé' },
+  { id: 'fierte', emo: icon('fierte'), label: 'Une réussite' },
+  { id: 'calme',  emo: icon('calme'), label: 'Moment calme' },
+  { id: 'dehors', emo: icon('dehors'), label: 'Dehors' },
+  { id: 'plaisir',emo: icon('plaisir'), label: 'Petit plaisir' },
+  { id: 'autre',  emo: icon('autre'), label: 'Autre' },
 ];
 const CAT = Object.fromEntries(CATEGORIES.map((c) => [c.id, c]));
 
@@ -38,12 +63,12 @@ const PROMPTS = [
 // Bilan du soir : on reparcourt la journée dans l'ordre (méthode Kahneman),
 // puis par thèmes, pour faire remonter ce qu'on aurait oublié.
 const REVIEW_STEPS = [
-  { emo: '🌅', q: 'Ce matin…',          hint: 'Un bon réveil, un petit-déj, un trajet agréable, un message sympa ?', cat: 'autre' },
-  { emo: '☀️', q: 'Cet après-midi…',     hint: 'Le déjeuner, le travail, une pause, une bonne nouvelle ?', cat: 'autre' },
-  { emo: '🌙', q: 'Ce soir…',            hint: 'Le dîner, un film, un appel, un moment tranquille ?', cat: 'autre' },
-  { emo: '👥', q: 'Des gens',            hint: "Tu as vu, appelé ou écrit à quelqu'un ? Quelqu'un a été gentil ?", cat: 'gens' },
-  { emo: '🏋️', q: 'Ton corps',           hint: 'Sport, marche, bien mangé, bien dormi, une douche chaude ?', cat: 'corps' },
-  { emo: '🎯', q: 'Une petite victoire', hint: "Une tâche finie, un truc que tu as osé, un progrès, même minuscule ?", cat: 'fierte' },
+  { emo: icon('matin'), q: 'Ce matin…',          hint: 'Un bon réveil, un petit-déj, un trajet agréable, un message sympa ?', cat: 'autre' },
+  { emo: icon('aprem'), q: 'Cet après-midi…',     hint: 'Le déjeuner, le travail, une pause, une bonne nouvelle ?', cat: 'autre' },
+  { emo: icon('soir'), q: 'Ce soir…',            hint: 'Le dîner, un film, un appel, un moment tranquille ?', cat: 'autre' },
+  { emo: icon('gens'), q: 'Des gens',            hint: "Tu as vu, appelé ou écrit à quelqu'un ? Quelqu'un a été gentil ?", cat: 'gens' },
+  { emo: icon('corps'), q: 'Ton corps',           hint: 'Sport, marche, bien mangé, bien dormi, une douche chaude ?', cat: 'corps' },
+  { emo: icon('fierte'), q: 'Une petite victoire', hint: "Une tâche finie, un truc que tu as osé, un progrès, même minuscule ?", cat: 'fierte' },
 ];
 
 const DAY_MS = 86400000;
@@ -168,7 +193,7 @@ function mascot(cls = '') {
       <path d="M96 92 C106 90 112 82 110 72" fill="none"/>
       <path d="M50 126 v8 h-8 M78 126 v8 h8" fill="none"/>
     </g>
-    <path d="M111 50 c1.5 7 3.5 9 10 10.5 c-6.5 1.5 -8.5 3.5 -10 10.5 c-1.5 -7 -3.5 -9 -10 -10.5 c6.5 -1.5 8.5 -3.5 10 -10.5z" fill="#f3d36b" stroke="#1f2a22" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M111 50 c1.5 7 3.5 9 10 10.5 c-6.5 1.5 -8.5 3.5 -10 10.5 c-1.5 -7 -3.5 -9 -10 -10.5 c6.5 -1.5 8.5 -3.5 10 -10.5z" fill="#f6c445" stroke="#1f2a22" stroke-width="2.5" stroke-linejoin="round"/>
     <circle cx="54" cy="76" r="3.6" fill="#1f2a22"/>
     <circle cx="75" cy="76" r="3.6" fill="#1f2a22"/>
     <ellipse cx="46" cy="87" rx="5" ry="3" fill="#f2b8a0"/>
@@ -182,6 +207,36 @@ function shortDay(key) {
   if (key === today) return "Aujourd'hui";
   if (key === addDays(today, -1)) return 'Hier';
   return fmtDay(key, { weekday: 'short', day: 'numeric', month: 'short' });
+}
+
+// Petit saut de la mascotte (rejoue l'animation à chaque appel)
+function jump(el) {
+  if (!el) return;
+  el.classList.remove('jump');
+  void el.getBoundingClientRect();
+  el.classList.add('jump');
+}
+
+// Pluie de feuilles pour fêter la fin du bilan
+function leafRain(count = 28) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const rain = document.createElement('div');
+  rain.className = 'rain';
+  const kinds = ['f-leaf', 'f-leaf2', 'f-sun'];
+  for (let k = 0; k < count; k++) {
+    const leaf = document.createElement('span');
+    const cls = kinds[k % kinds.length];
+    leaf.innerHTML = cls === 'f-sun' ? icon('autre') : icon('feuille').replace('f-leaf', cls);
+    leaf.style.left = `${Math.random() * 100}%`;
+    leaf.style.setProperty('--size', `${18 + Math.random() * 18}px`);
+    leaf.style.setProperty('--dur', `${2.2 + Math.random() * 1.8}s`);
+    leaf.style.setProperty('--delay', `${Math.random() * 0.9}s`);
+    leaf.style.setProperty('--spin', `${(Math.random() < 0.5 ? -1 : 1) * (180 + Math.random() * 360)}deg`);
+    leaf.style.setProperty('--drift', `${(Math.random() - 0.5) * 120}px`);
+    rain.appendChild(leaf);
+  }
+  document.body.appendChild(rain);
+  setTimeout(() => rain.remove(), 5200);
 }
 
 function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
@@ -232,7 +287,11 @@ document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () 
 
 // ---------- Écran : Aujourd'hui ----------
 
-function renderToday() {
+let introPlayed = false;
+
+function renderToday({ celebrate = false } = {}) {
+  const intro = !introPlayed;
+  introPlayed = true;
   const today = logicalToday();
   const list = entriesOn(currentDay);
   const isToday = currentDay === today;
@@ -248,8 +307,9 @@ function renderToday() {
   }).join('');
 
   $view.innerHTML = `
+    <div class="${intro ? 'intro' : ''}">
     <section class="hero">
-      <div class="hero-top">
+      <div class="hero-top r" style="--d:0ms">
         <button class="iconbtn" id="prevDay" aria-label="Jour précédent">‹</button>
         <svg class="arch" viewBox="0 0 260 50" aria-hidden="true">
           <path id="archPath" d="M6 48 Q130 -4 254 48" fill="none"/>
@@ -257,30 +317,30 @@ function renderToday() {
         </svg>
         <button class="iconbtn" id="nextDay" aria-label="Jour suivant" ${isToday ? 'disabled' : ''}>›</button>
       </div>
-      <h1 class="logo">bonnes choses</h1>
-      ${mascot()}
-      <svg class="banner" viewBox="0 0 340 76" role="img" aria-label="${esc(relativeLabel(currentDay))}">
+      <h1 class="logo r" style="--d:120ms">bonnes choses</h1>
+      ${mascot('hero-mascot')}
+      <svg class="banner" style="--d:420ms" viewBox="0 0 340 76" role="img" aria-label="${esc(relativeLabel(currentDay))}">
         <path class="band" d="M14 26 Q170 0 326 26 L312 46 L330 68 Q170 42 10 68 L28 46 Z"/>
         <path id="bannerPath" d="M30 52 Q170 28 310 52" fill="none"/>
         <text><textPath href="#bannerPath" startOffset="50%" text-anchor="middle">${esc(shortDay(currentDay).toUpperCase())}</textPath></text>
       </svg>
-      <p class="tagline">${esc(fmtDay(currentDay))}</p>
-      <div class="meta">
+      <p class="tagline r" style="--d:520ms">${esc(fmtDay(currentDay))}</p>
+      <div class="meta r" style="--d:580ms">
         <span>[${daysDone}/7 JOURS]</span>
-        <span>🌿 NOTÉS CETTE SEMAINE</span>
+        <span>${icon('feuille', 'ico-i')} NOTÉS CETTE SEMAINE</span>
       </div>
-      <div class="weekdots"><div class="dots">${dots}</div></div>
+      <div class="weekdots r" style="--d:640ms"><div class="dots">${dots}</div></div>
     </section>
 
-    <div class="card quick">
+    <div class="card quick r" style="--d:700ms">
       <p class="prompt">${esc(promptOfDay(currentDay))}</p>
       <textarea id="quickText" rows="2" placeholder="Ex : j'ai passé une bonne séance de sport" enterkeyhint="done"></textarea>
       <div class="chips" id="quickChips">${chipsHTML(selectedCat)}</div>
       <div class="row end"><button class="btn" id="quickAdd" disabled>Ajouter</button></div>
     </div>
 
-    <button class="btn big block" id="startReview">🌙 Faire le bilan de ${isToday ? 'ma journée' : 'cette journée'}</button>
-    <p class="small muted" style="text-align:center;margin:8px 0 0">2 minutes, guidé, pour ne rien oublier</p>
+    <button class="btn big block accent r" style="--d:760ms" id="startReview">${icon('soir', 'ico-i')} Faire le bilan de ${isToday ? 'ma journée' : 'cette journée'}</button>
+    <p class="small muted r" style="--d:800ms;text-align:center;margin:8px 0 0">2 minutes, guidé, pour ne rien oublier</p>
 
     <h2>${list.length ? `${list.length} bonne${list.length > 1 ? 's' : ''} chose${list.length > 1 ? 's' : ''}` : 'Rien pour l’instant'}</h2>
     <div class="card">
@@ -288,7 +348,13 @@ function renderToday() {
         ? `<ul class="entries">${list.map((e) => entryHTML(e, { deletable: true })).join('')}</ul>`
         : `<div class="empty">${mascot('small')}Une seule petite chose suffit.<br/>Même « j'ai bien dormi » compte.</div>`}
     </div>
+    </div>
   `;
+
+  // La mascotte réagit : saut de joie après un ajout, et quand on la touche.
+  const $m = $view.querySelector('.hero-mascot');
+  if (celebrate) jump($m);
+  $m.addEventListener('click', () => jump($m));
 
   const $text = document.getElementById('quickText');
   const $add = document.getElementById('quickAdd');
@@ -307,7 +373,7 @@ function renderToday() {
     if (!text) return;
     const entry = addEntry({ text, cat: selectedCat });
     selectedCat = 'autre';
-    afterAdd(entry, () => renderToday());
+    afterAdd(entry, () => renderToday({ celebrate: true }));
   });
 
   document.getElementById('prevDay').addEventListener('click', () => { currentDay = addDays(currentDay, -1); renderToday(); });
@@ -326,7 +392,7 @@ function bindDeletes(rerender) {
 
 // Après un ajout : "pourquoi ?" (Seligman) puis savourer (Hanson)
 function afterAdd(entry, done) {
-  const finish = () => (state.settings.savor ? savor(entry, done) : (toast('Noté ✨'), done()));
+  const finish = () => (state.settings.savor ? savor(entry, done) : (toast('Noté !'), done()));
   if (state.settings.askWhy) askWhy(entry, finish);
   else finish();
 }
@@ -448,16 +514,17 @@ function startReview(day) {
     const total = entriesOn(day).length;
     openOverlay(`
       <div class="overlay-inner" style="justify-content:center;text-align:center">
-        <div class="step-emoji">${n ? '🌟' : '🌙'}</div>
+        ${mascot(n ? 'party' : '')}
         <p class="step-q">${n ? `${n} bonne${n > 1 ? 's' : ''} chose${n > 1 ? 's' : ''} retrouvée${n > 1 ? 's' : ''} !` : 'Pas grave, demain est un autre jour.'}</p>
         <p class="step-hint">${total ? `Ça fait ${total} pour ${esc(relativeLabel(day).toLowerCase())}.` : ''}</p>
         ${n ? `<button class="btn soft block" id="rvSavor" style="margin-bottom:10px">Savourer un de ces moments</button>` : ''}
         <button class="btn block" id="rvDone">Terminer</button>
       </div>`);
-    const done = () => { closeOverlay(); go('today'); };
+    const done = () => { closeOverlay(); go('today'); if (n) jump($view.querySelector('.hero-mascot')); };
     document.getElementById('rvDone').addEventListener('click', done);
     const $s = document.getElementById('rvSavor');
     if ($s) $s.addEventListener('click', () => { closeOverlay(); savor(pick(added).entry, () => go('today')); });
+    if (n) leafRain();
   };
 
   step();
@@ -496,15 +563,15 @@ function renderMemories() {
     <h1>Souvenirs</h1>
     <p class="sub">${state.entries.length} bonne${state.entries.length > 1 ? 's' : ''} chose${state.entries.length > 1 ? 's' : ''} au total</p>
 
-    <button class="btn big block" id="hardDay" ${state.entries.length ? '' : 'disabled'}>🫂 Journée difficile ? Relis tes bons moments</button>
+    <button class="btn big block accent" id="hardDay" ${state.entries.length ? '' : 'disabled'}>${icon('coeur', 'ico-i')} Journée difficile ? Relis tes bons moments</button>
 
     ${random ? `
       <h2>Un souvenir au hasard</h2>
       <div class="card memo">
         <div class="when">${esc(relativeLabel(random.date))}</div>
-        <div class="txt">${(CAT[random.cat] || CAT.autre).emo} ${esc(random.text)}</div>
+        <div class="txt">${esc(random.text)}</div>
         ${random.why ? `<div class="why muted small">↳ ${esc(random.why)}</div>` : ''}
-        <div class="row end"><button class="linkbtn" id="another">Un autre 🎲</button></div>
+        <div class="row end"><button class="linkbtn" id="another">${icon('hasard', 'ico-i')} Un autre</button></div>
       </div>` : ''}
 
     ${flashbacks.map((f) => `
@@ -559,7 +626,7 @@ function hardDay() {
           ${e.why ? `<div class="why">↳ ${esc(e.why)}</div>` : ''}
           <div class="small muted" style="margin-top:12px">${esc(fmtDay(e.date, { day: 'numeric', month: 'long', year: 'numeric' }))}</div>
         </div>
-        <p class="small muted" style="text-align:center">Ces moments-là existent aussi. Et il y en aura d'autres. 💛</p>
+        <p class="small muted" style="text-align:center">Ces moments-là existent aussi. Et il y en aura d'autres.</p>
         <button class="btn big block" id="hdNext">${i + 1 < deck.length ? 'Un autre bon moment →' : 'Recommencer'}</button>
       </div>`);
     document.getElementById('hdClose').addEventListener('click', closeOverlay);
@@ -632,7 +699,7 @@ function renderWeek() {
           <h3>${esc(fmtDay(d, { weekday: 'long', day: 'numeric' }))}</h3>
           <div class="card"><ul class="entries">${entriesOn(d).map((e) => entryHTML(e)).join('')}</ul></div>
         </div>`).join('')}
-    ` : `<div class="card empty">Rien de noté cette semaine${isCurrent ? ' pour l’instant' : ''}.<br/>${isCurrent ? 'Ce soir, essaie le bilan guidé 🌙' : ''}</div>`}
+    ` : `<div class="card empty">Rien de noté cette semaine${isCurrent ? ' pour l’instant' : ''}.<br/>${isCurrent ? 'Ce soir, essaie le bilan guidé' : ''}</div>`}
   `;
 
   document.getElementById('prevW').addEventListener('click', () => { weekStart = addDays(weekStart, -7); renderWeek(); });
@@ -652,7 +719,7 @@ function renderSettings() {
 
     ${standalone ? '' : `
       <div class="card">
-        <b>📲 Installe l'app sur ton iPhone</b>
+        <b>${icon('telephone', 'ico-i')} Installe l'app sur ton iPhone</b>
         <p class="small muted" style="margin:6px 0 0">Dans Safari : bouton <b>Partager</b> → <b>Sur l'écran d'accueil</b>. L'app s'ouvrira en plein écran, comme une vraie app.</p>
       </div>`}
 
@@ -662,7 +729,7 @@ function renderSettings() {
         <div class="lbl">Heure du bilan<small>Choisis un moment où tu es posé (après le dîner, au lit…)</small></div>
         <input type="time" id="remTime" value="${esc(s.reminderTime)}" />
       </div>
-      <button class="btn block" id="addCal" style="margin-top:10px">📅 Ajouter le rappel à mon calendrier</button>
+      <button class="btn block" id="addCal" style="margin-top:10px">${icon('calendrier', 'ico-i')} Ajouter le rappel à mon calendrier</button>
       <p class="small muted" style="margin:10px 0 0">Ça crée un événement quotidien avec une alerte dans ton calendrier iPhone. Ouvre ce fichier dans <b>Safari</b> (pas depuis l'app installée) si l'ajout ne se propose pas.</p>
     </div>
 

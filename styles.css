@@ -17,6 +17,8 @@
   --ribbon: #1f2a22;
   --ribbon-text: #a6d46b;
   --sun: #f3d36b;
+  --accent: #f6c445;      /* accent vif, utilisé avec parcimonie */
+  --accent-ink: #1f2a22;
   --blush: #f2b8a0;
   --danger: #b2412f;
   --line: 2.5px;
@@ -119,7 +121,9 @@ h2 {
   position: absolute;
   inset: 70px -20px 40px;
   z-index: -1;
-  background: var(--wave);
+  background:
+    repeating-linear-gradient(135deg, transparent 0 10px, color-mix(in srgb, var(--ink) 7%, transparent) 10px 11.5px),
+    var(--wave);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 40 C40 0 70 0 100 60 C130 120 150 10 200 40 C250 70 270 0 300 40 C330 80 360 0 400 40 L400 160 C360 200 330 120 300 160 C270 200 250 130 200 160 C150 190 130 80 100 140 C70 200 40 200 0 160Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 200' preserveAspectRatio='none'%3E%3Cpath d='M0 40 C40 0 70 0 100 60 C130 120 150 10 200 40 C250 70 270 0 300 40 C330 80 360 0 400 40 L400 160 C360 200 330 120 300 160 C270 200 250 130 200 160 C150 190 130 80 100 140 C70 200 40 200 0 160Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
@@ -173,7 +177,7 @@ h2 {
   background: var(--surface); color: var(--muted); border: 2px solid var(--ink);
 }
 .dot.on { background: var(--leaf); color: var(--ink); }
-.dot.today { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--ink); }
+.dot.today { background: var(--accent); color: var(--accent-ink); box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--ink); }
 
 /* --- Question du jour & saisie rapide --- */
 .prompt { font: 400 24px/1.15 var(--display); margin: 0 0 12px; text-transform: lowercase; }
@@ -204,7 +208,8 @@ h2 {
 .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
 .btn:disabled { opacity: .4; cursor: default; box-shadow: none; transform: none; }
 .btn.ghost { background: var(--surface); color: var(--text); box-shadow: 2px 2px 0 var(--ink); }
-.btn.soft { background: var(--leaf); color: var(--ink); }
+.btn.soft { background: var(--leaf); color: #1f2a22; }
+.btn.accent { background: var(--accent); color: var(--accent-ink); border-color: #1f2a22; }
 .btn.block { width: 100%; }
 .btn.big { padding: 16px 18px; font-size: 16px; text-transform: uppercase; letter-spacing: .12em; font-stretch: 125%; }
 .linkbtn {
@@ -364,4 +369,82 @@ code { background: var(--surface-2); border: 2px solid var(--ink); border-radius
 @keyframes breathe { 0%,100% { transform: scale(.88); } 50% { transform: scale(1.08); } }
 @media (prefers-reduced-motion: reduce) {
   .savor .orb, .overlay-inner, .savor, .toast { animation: none; }
+}
+
+
+/* =========================================================
+   Icônes dessinées à l'encre
+   ========================================================= */
+.ico {
+  width: 100%; height: 100%; display: block;
+  fill: none; stroke: var(--ink); stroke-width: 2.2;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.ico .f-leaf  { fill: var(--leaf); }
+.ico .f-leaf2 { fill: var(--leaf-2); }
+.ico .f-sun   { fill: var(--accent); }
+.ico .f-cream { fill: var(--surface); }
+.ico .f-blush { fill: var(--blush); }
+.ico .f-ink   { fill: var(--ink); stroke: none; }
+.ico-i { display: inline-block; width: 1.35em; height: 1.35em; vertical-align: -.32em; margin-right: .2em; }
+.btn .ico-i { stroke: currentColor; }
+.btn.accent .ico-i, .btn.ghost .ico-i { stroke: #1f2a22; }
+.entry .emo { padding: 8px; }
+.chip .ico { display: inline-block; width: 20px; height: 20px; vertical-align: -5px; margin-right: 2px; }
+.bar .ico { display: inline-block; width: 20px; height: 20px; vertical-align: -5px; margin-right: 2px; }
+.step-emoji { padding: 16px; }
+.hard-card .emo { padding: 20px; }
+
+/* =========================================================
+   Texture "papier imprimé" (grain) par-dessus toute l'app
+   ========================================================= */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 60; pointer-events: none;
+  opacity: .16; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .16 0 0 0 0 .13 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@media (prefers-color-scheme: dark) {
+  body::after { mix-blend-mode: overlay; opacity: .22; }
+}
+
+/* =========================================================
+   Mouvement : une entrée orchestrée + réactions de la mascotte
+   ========================================================= */
+.intro .r { animation: rise .6s cubic-bezier(.2, .9, .3, 1.15) both; animation-delay: var(--d, 0ms); }
+.intro .hero-mascot { animation: pop .8s cubic-bezier(.3, 1.6, .5, 1) 260ms both; }
+.intro .banner { animation: unroll .7s cubic-bezier(.3, 1.4, .5, 1) both; animation-delay: var(--d, 0ms); transform-origin: 50% 50%; }
+@keyframes rise   { from { opacity: 0; transform: translateY(18px); } }
+@keyframes pop    { 0% { opacity: 0; transform: translateY(26px) scale(.5); } 100% { opacity: 1; } }
+@keyframes unroll { from { opacity: 0; transform: scaleX(.15); } }
+
+.hero-mascot { cursor: pointer; transform-origin: 50% 100%; }
+.mascot.jump { animation: jump .75s cubic-bezier(.3, 1.5, .5, 1); }
+@keyframes jump {
+  0%   { transform: none; }
+  18%  { transform: scale(1.12, .86); }
+  45%  { transform: translateY(-30px) rotate(-7deg) scale(.95, 1.06); }
+  70%  { transform: translateY(0) scale(1.1, .9); }
+  85%  { transform: scale(.97, 1.03); }
+  100% { transform: none; }
+}
+.mascot.party { width: 130px; margin: 0 auto 14px; transform-origin: 50% 100%; animation: party 1.1s ease-in-out infinite; }
+@keyframes party {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50%      { transform: translateY(-16px) rotate(4deg); }
+}
+
+/* Pluie de feuilles */
+.rain { position: fixed; inset: 0; z-index: 35; pointer-events: none; overflow: hidden; }
+.rain span {
+  position: absolute; top: -50px;
+  width: var(--size); height: var(--size);
+  animation: fall var(--dur) cubic-bezier(.3, .2, .6, 1) var(--delay) both;
+}
+@keyframes fall {
+  from { transform: translate(0, 0) rotate(0); opacity: 1; }
+  to   { transform: translate(var(--drift), 110vh) rotate(var(--spin)); opacity: .9; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro .r, .intro .hero-mascot, .intro .banner, .mascot.jump, .mascot.party, .rain span { animation: none; }
 }

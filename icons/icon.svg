@@ -12,7 +12,7 @@
       <path d="M96 92 C106 90 112 82 110 72" fill="none"/>
       <path d="M50 126 v8 h-8 M78 126 v8 h8" fill="none"/>
     </g>
-    <path d="M111 50 c1.5 7 3.5 9 10 10.5 c-6.5 1.5 -8.5 3.5 -10 10.5 c-1.5 -7 -3.5 -9 -10 -10.5 c6.5 -1.5 8.5 -3.5 10 -10.5z" fill="#f3d36b" stroke="#1f2a22" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M111 50 c1.5 7 3.5 9 10 10.5 c-6.5 1.5 -8.5 3.5 -10 10.5 c-1.5 -7 -3.5 -9 -10 -10.5 c6.5 -1.5 8.5 -3.5 10 -10.5z" fill="#f6c445" stroke="#1f2a22" stroke-width="2.5" stroke-linejoin="round"/>
     <circle cx="54" cy="76" r="3.6" fill="#1f2a22"/>
     <circle cx="75" cy="76" r="3.6" fill="#1f2a22"/>
     <ellipse cx="46" cy="87" rx="5" ry="3" fill="#f2b8a0"/>
