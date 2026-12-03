@@ -23,6 +23,7 @@ const ICONS = {
   feuille: '<path class="f-leaf" d="M5.5 26.5C5.5 14 13 5.5 27 5c0 14-8.5 21.5-21.5 21.5z"/><path d="M5.5 26.5L18 14"/>',
   calendrier: '<rect class="f-cream" x="5" y="7" width="22" height="20" rx="4"/><path d="M5 13h22M11 4v6M21 4v6"/>',
   telephone: '<rect class="f-cream" x="9" y="3.5" width="14" height="25" rx="3.5"/><path d="M14 24.5h4"/>',
+  porte: '<path class="f-cream" d="M6 28V14a10 10 0 0 1 20 0v14z"/><path d="M16 4v24M6 28h20M11 14v14M21 14v14"/><circle class="f-sun" cx="16" cy="12" r="2.4"/>',
   hasard: '<rect class="f-cream" x="5" y="5" width="22" height="22" rx="5"/><circle class="f-ink" cx="11" cy="11" r="1.6"/><circle class="f-ink" cx="16" cy="16" r="1.6"/><circle class="f-ink" cx="21" cy="21" r="1.6"/>',
 };
 
@@ -77,17 +78,17 @@ const WEEKDAYS_SHORT = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
 // ---------- Stockage ----------
 
 const STORE_KEY = 'bonnes-choses:v1';
-const DEFAULT_SETTINGS = { savor: true, askWhy: true, reminderTime: '21:30' };
+const DEFAULT_SETTINGS = { savor: true, askWhy: true, reminderTime: '21:30', prayerSize: 19 };
 
 function load() {
   try {
     const raw = localStorage.getItem(STORE_KEY);
     if (raw) {
       const data = JSON.parse(raw);
-      return { entries: data.entries || [], settings: { ...DEFAULT_SETTINGS, ...(data.settings || {}) } };
+      return { entries: data.entries || [], prayerDays: data.prayerDays || [], settings: { ...DEFAULT_SETTINGS, ...(data.settings || {}) } };
     }
   } catch (_) { /* stockage indisponible : on continue en mémoire */ }
-  return { entries: [], settings: { ...DEFAULT_SETTINGS } };
+  return { entries: [], prayerDays: [], settings: { ...DEFAULT_SETTINGS } };
 }
 
 let state = load();
@@ -280,7 +281,7 @@ function go(tab) {
 }
 
 function render() {
-  ({ today: renderToday, memories: renderMemories, week: renderWeek, settings: renderSettings })[currentTab]();
+  ({ today: renderToday, prayer: renderPrayer, memories: renderMemories, week: renderWeek, settings: renderSettings })[currentTab]();
 }
 
 document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => go(t.dataset.tab)));
@@ -528,6 +529,114 @@ function startReview(day) {
   };
 
   step();
+}
+
+// ---------- Écran : Prière de remerciements ----------
+
+const PRAYER = {
+  title: 'Prière de remerciements',
+  intro: "Celui qui récitera cette prière régulièrement, méritera de transformer les jugements sévères en doux, et verra ses Téfilot exaucées de la part du Créateur.",
+  verses: [
+    "Roi des rois, Hachem, Maître du monde : merci.",
+    "Merci pour toutes les fois où Tu m'as aidé, soutenu, secouru, encouragé, guéri, protégé et rendu heureux.",
+    "Merci de me donner la force d'observer Tes commandements, d'accomplir de bonnes actions et de prier.",
+    "Merci pour chaque souffle de vie que Tu m'accordes.",
+    "Merci Hachem pour toutes les choses que j'ai et… toutes celles que je n'ai pas.",
+    "Merci pour toutes mes réussites et pour tous mes « échecs »… On ne peut apprécier la lumière qu'après avoir été dans l'obscurité… En définitive tout est pour mon bien ultime.",
+    "Merci pour tous les gens qui m'ont aidé et pour tous ceux qui se sont opposés à moi, afin que je grandisse.",
+    "Merci pour tous les moments de proximité intense avec Toi, à travers l'étude, la prière ou chaque Mitsva.",
+    "Merci pour tous les miracles visibles et cachés dont Tu entoures chacun de Tes enfants, au jour le jour.",
+    "Merci de nous sauver des mains cruelles de nos ennemis, dans le monde entier.",
+    "Tout ce qui vient de Toi est le meilleur pour moi, et a été conçu spécialement pour moi avec une infinie précision, dont seul Toi est capable.",
+    "Merci pour l'amour qui m'entoure à travers mes proches, mes amis et ma famille.",
+    "Merci d'avoir créé un Univers d'une beauté à couper le souffle : les milliards d'étoiles, la planète bleue, la lune, les montagnes, les fleurs aux couleurs et formes si variées ; Merci encore pour tous ces aliments au goût exquis…",
+    "Merci pour tous les Tsadikim que Tu as parsemés à travers toutes les générations et qui nous guident dans le labyrinthe de la vie.",
+    "Créateur du monde, je Te demande pardon, du plus profond de mon cœur, lorsque je n'ai pas su apprécier ce que Tu m'avais donné et qu'au lieu de Te remercier, je n'ai fait que me plaindre.",
+    "Merci Hachem de pouvoir te dire merci… garde moi près de Toi !",
+  ],
+};
+
+// Met en valeur le "Merci" d'ouverture de chaque verset.
+function verseHTML(text) {
+  const m = text.match(/^(Merci)(\s|$)/);
+  if (!m) return esc(text);
+  return `<span class="merci">Merci</span>${esc(text.slice(5))}`;
+}
+
+function renderPrayer() {
+  const today = logicalToday();
+  const mon = mondayOf(today);
+  const days = state.prayerDays || [];
+  const doneToday = days.includes(today);
+  let weekCount = 0;
+  const dots = WEEKDAYS_SHORT.map((l, i) => {
+    const k = addDays(mon, i);
+    const on = days.includes(k);
+    if (on) weekCount++;
+    return `<div class="dot ${on ? 'on' : ''} ${k === today ? 'today' : ''}">${l}</div>`;
+  }).join('');
+  const size = state.settings.prayerSize || 19;
+  const last = PRAYER.verses.length - 1;
+
+  $view.innerHTML = `
+    <section class="prayer-head">
+      <div class="gate" aria-hidden="true">${icon('porte')}</div>
+      <svg class="arch" viewBox="0 0 260 50" aria-hidden="true">
+        <path id="prArch" d="M6 48 Q130 -4 254 48" fill="none"/>
+        <text><textPath href="#prArch" startOffset="50%" text-anchor="middle">CHAQUE JOUR, DIRE</textPath></text>
+      </svg>
+      <h1 class="logo prayer-title">merci</h1>
+      <svg class="banner" viewBox="0 0 340 76" role="img" aria-label="${esc(PRAYER.title)}">
+        <path class="band" d="M14 26 Q170 0 326 26 L312 46 L330 68 Q170 42 10 68 L28 46 Z"/>
+        <path id="prBanner" d="M30 52 Q170 28 310 52" fill="none"/>
+        <text class="banner-sm"><textPath href="#prBanner" startOffset="50%" text-anchor="middle" textLength="262" lengthAdjust="spacingAndGlyphs">PRIÈRE DE REMERCIEMENTS</textPath></text>
+      </svg>
+    </section>
+
+    <div class="card intro-card">
+      <div class="intro-ico" aria-hidden="true">${icon('autre')}</div>
+      <p>${esc(PRAYER.intro)}</p>
+    </div>
+
+    <div class="row reader-tools">
+      <span class="small caps muted">Taille du texte</span>
+      <span class="spacer"></span>
+      <button class="iconbtn" id="txtMinus" aria-label="Texte plus petit">A−</button>
+      <button class="iconbtn" id="txtPlus" aria-label="Texte plus grand">A+</button>
+    </div>
+
+    <article class="card prayer" style="--prayer-size:${size}px">
+      ${PRAYER.verses.map((v, i) => `
+        <p class="verse ${i === 0 ? 'first' : ''} ${i === last ? 'last' : ''}">${verseHTML(v)}</p>
+        ${i < last ? `<div class="sep" aria-hidden="true">${icon('feuille')}</div>` : ''}`).join('')}
+    </article>
+
+    <div class="card prayer-track">
+      <p class="small caps" style="margin:0 0 10px">Récitée ${weekCount} jour${weekCount > 1 ? 's' : ''} cette semaine</p>
+      <div class="weekdots" style="margin:0 0 14px"><div class="dots">${dots}</div></div>
+      <button class="btn big block ${doneToday ? 'ghost' : 'accent'}" id="prayDone">
+        ${doneToday ? '✓ Récitée aujourd\'hui' : `${icon('coeur', 'ico-i')} Je l'ai récitée aujourd'hui`}
+      </button>
+    </div>
+  `;
+
+  const setSize = (d) => {
+    state.settings.prayerSize = Math.min(28, Math.max(15, size + d));
+    save();
+    const y = window.scrollY;
+    renderPrayer();
+    window.scrollTo(0, y);
+  };
+  document.getElementById('txtMinus').addEventListener('click', () => setSize(-2));
+  document.getElementById('txtPlus').addEventListener('click', () => setSize(2));
+  document.getElementById('prayDone').addEventListener('click', () => {
+    if (doneToday) state.prayerDays = days.filter((d) => d !== today);
+    else { state.prayerDays = [...days, today]; toast('Amen 🙏'); }
+    save();
+    const y = window.scrollY;
+    renderPrayer();
+    window.scrollTo(0, y);
+  });
 }
 
 // ---------- Écran : Souvenirs ----------

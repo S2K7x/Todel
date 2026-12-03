@@ -1,5 +1,5 @@
 // Service worker : l'app fonctionne hors ligne (cache de l'app, données en local).
-const CACHE = 'bonnes-choses-v3';
+const CACHE = 'bonnes-choses-v4';
 const SHELL = [
   './',
   'index.html',
