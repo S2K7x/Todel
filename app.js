@@ -533,6 +533,14 @@ function startReview(day) {
 
 // ---------- Écran : Prière de remerciements ----------
 
+// Verset : Psaumes 17:8
+const VERSE = {
+  he: ['שָׁמְרֵנִי כְּאִישׁוֹן בַּת עָיִן', 'בְּצֵל כְּנָפֶיךָ תַּסְתִּירֵנִי'],
+  fr: "Garde-moi comme la prunelle de l'œil ; protège-moi à l'ombre de Tes ailes.",
+  ref: 'Psaumes 17:8',
+  refHe: 'תהילים י״ז:ח׳',
+};
+
 const PRAYER = {
   title: 'Prière de remerciements',
   intro: "Celui qui récitera cette prière régulièrement, méritera de transformer les jugements sévères en doux, et verra ses Téfilot exaucées de la part du Créateur.",
@@ -610,6 +618,23 @@ function renderPrayer() {
         <p class="verse ${i === 0 ? 'first' : ''} ${i === last ? 'last' : ''}">${verseHTML(v)}</p>
         ${i < last ? `<div class="sep" aria-hidden="true">${icon('feuille')}</div>` : ''}`).join('')}
     </article>
+
+    <h2>Un verset à garder</h2>
+    <figure class="verse-card">
+      <div class="verse-wings" aria-hidden="true">${icon('feuille')}${icon('autre')}${icon('feuille')}</div>
+      <blockquote>
+        <p class="he" lang="he" dir="rtl">
+          <span class="he-1">${esc(VERSE.he[0])}</span>
+          <span class="he-2">${esc(VERSE.he[1])}</span>
+        </p>
+        <p class="fr">«&nbsp;${esc(VERSE.fr).replace(/(\S+-moi)/g, '<span class="nw">$1</span>')}&nbsp;»</p>
+      </blockquote>
+      <figcaption>
+        <span>${esc(VERSE.ref)}</span>
+        <span class="dash" aria-hidden="true">—</span>
+        <span lang="he" dir="rtl">${esc(VERSE.refHe)}</span>
+      </figcaption>
+    </figure>
 
     <div class="card prayer-track">
       <p class="small caps" style="margin:0 0 10px">Récitée ${weekCount} jour${weekCount > 1 ? 's' : ''} cette semaine</p>

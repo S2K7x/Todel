@@ -510,3 +510,44 @@ body::after {
 /* 5 onglets : un peu plus compacts */
 .tab { font-size: 9px; letter-spacing: .04em; min-width: 0; }
 .tab span { white-space: nowrap; }
+
+/* =========================================================
+   Verset (Psaumes 17:8) : carte encre, comme une étiquette
+   imprimée en négatif
+   ========================================================= */
+.verse-card {
+  margin: 0 0 18px; padding: 22px 18px 18px; text-align: center;
+  background: #1f2a22; color: #f7f4e3;
+  border: var(--line) solid var(--ink); border-radius: var(--radius);
+  box-shadow: 4px 4px 0 var(--leaf-2);
+  position: relative; overflow: hidden; isolation: isolate;
+}
+.verse-card::before {
+  /* hachures légères, côté gravure */
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: repeating-linear-gradient(135deg, transparent 0 10px, rgba(247, 244, 227, .05) 10px 11.5px);
+}
+.verse-wings { display: flex; justify-content: center; align-items: center; gap: 6px; margin-bottom: 14px; }
+.verse-wings .ico { width: 22px; height: 22px; stroke: #f7f4e3; }
+.verse-wings .ico:first-child { transform: scaleX(-1); }
+.verse-wings .ico:nth-child(2) { width: 26px; height: 26px; }
+.verse-card blockquote { margin: 0; }
+.verse-card .he {
+  margin: 0 0 16px; font-family: "Frank Ruhl Libre", "Times New Roman", serif;
+  line-height: 1.5; text-wrap: balance;
+}
+.verse-card .he span { display: block; }
+.verse-card .he-1 { font-size: clamp(28px, 8.4vw, 38px); font-weight: 900; color: #f7f4e3; }
+.verse-card .he-2 { font-size: clamp(26px, 7.8vw, 35px); font-weight: 700; color: var(--ribbon-text); }
+.verse-card .fr {
+  margin: 0 auto 16px; max-width: 30ch;
+  font-size: 19px; line-height: 1.45; font-weight: 700; text-wrap: balance;
+}
+.verse-card figcaption {
+  display: inline-flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: center;
+  padding: 6px 14px; border-radius: 999px;
+  background: var(--ribbon-text); color: #1f2a22;
+  font-size: 11px; font-weight: 800; font-stretch: 112%; letter-spacing: .1em; text-transform: uppercase;
+}
+.verse-card figcaption [lang="he"] { font-family: "Frank Ruhl Libre", serif; font-size: 14px; letter-spacing: 0; text-transform: none; }
+.verse-card .nw { white-space: nowrap; }
